@@ -7,7 +7,6 @@ const sb = window.supabase
 
 const STORAGE_KEY = "jasiunu_klinika_cloud_cache_v1";
 const LANG_KEY = "jasiunu_klinika_lang";
-const SEEN_POPUPS_KEY = "jasiunu_seen_popups";
 
 const DEFAULT_DATA = {
   doctors: [
@@ -772,7 +771,7 @@ async function savePublicDataToSupabase() {
   saveLocalCache();
   if (!sb) return;
   try {
-    await sb.from("clinic_state").upsert({
+    const { error } = await sb.from("clinic_state").upsert({
       id: "main",
       data: {
         doctors: appState.doctors,
@@ -781,8 +780,11 @@ async function savePublicDataToSupabase() {
       },
       updated_at: new Date().toISOString()
     });
+    if (error) {
+      alert("❌ Nepavyko išsaugoti duomenų serveryje: " + error.message);
+    }
   } catch (err) {
-    console.error("Supabase save error:", err);
+    alert("❌ Ryšio klaida išsaugant: " + (err?.message || err));
   }
 }
 
@@ -841,6 +843,21 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function getLithuaniaTimestamp() {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Vilnius",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).formatToParts(now);
+
+  const get = (type) => parts.find((p) => p.type === type)?.value || "00";
+  return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}`;
 }
 
 function isValidPhoneNumber(rawPhone) {
@@ -1390,23 +1407,10 @@ function checkAndShowUrgentPopup(force = false) {
   if (!u || !u.active || !loc.title) return;
   if (!force && !u.popupOnOpen) return;
 
-  const signature = `${u.updatedAt}_${loc.title}`;
-  let seenList = [];
-  try {
-    seenList = JSON.parse(sessionStorage.getItem(SEEN_POPUPS_KEY) || "[]");
-  } catch {}
-
-  if (!force && seenList.includes(signature)) return;
-
   document.getElementById("urgentPopupTitle").textContent = loc.title;
   document.getElementById("urgentPopupBody").textContent = loc.body;
   document.getElementById("urgentPopupMeta").textContent = `${u.updatedAt} • ${u.updatedBy}`;
   openAnyModal(modal);
-
-  if (!seenList.includes(signature)) {
-    seenList.push(signature);
-    sessionStorage.setItem(SEEN_POPUPS_KEY, JSON.stringify(seenList));
-  }
 }
 
 function renderPosts() {
@@ -2201,7 +2205,7 @@ function openPortalOverlay(user, focusSectionId = null) {
         active: portal.querySelector("#urgActive").value === "yes",
         type: portal.querySelector("#urgType").value,
         popupOnOpen: showPopup,
-        updatedAt: new Date().toISOString().slice(0, 16).replace("T", " "),
+        updatedAt: getLithuaniaTimestamp(),
         updatedBy: user.email,
         translations
       };
@@ -2227,7 +2231,7 @@ function openPortalOverlay(user, focusSectionId = null) {
         id: "p" + Date.now(),
         category: cat,
         pinned,
-        date: new Date().toISOString().slice(0, 10),
+        date: getLithuaniaTimestamp().slice(0, 10),
         author: user.email,
         translations
       });
