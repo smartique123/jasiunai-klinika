@@ -300,8 +300,23 @@ const I18N = {
     stat_psdf_desc: "Услуги за счёт средств PSDF для прикреплённых",
     stat_kids_title: "Для взрослых и детей",
     stat_kids_desc: "Семейные врачи, педиатр, специалисты и прививки",
+    photo_badge: "UAB Jašiūnų Šeimos Klinika • ул. Саулетойи 29-2",
+    photo_cap_title: "Уютная и современная клиника в Яшюнай",
+    photo_cap_sub: "ул. Саулетойи 29-2 • Семейный врач, педиатр и специалисты",
+    sat_badge: "По субботам: клиника 08:00–14:00",
     today_title: "Кто сегодня работает в клинике",
     today_sub: "Врачи, специалисты и сестринский персонал, принимающие сегодня.",
+    why_kicker: "Наши преимущества",
+    why_title: "Почему пациенты выбирают UAB Jašiūnų Šeimos Klinika",
+    why_sub: "Широкий круг специалистов, лабораторные анализы крови Medicina Practica, вакцинация детей и взрослых и внимание к каждому пациенту.",
+    why_1_t: "Бесплатное прикрепление и уход по PSDF",
+    why_1_d: "После прикрепления к клинике вы сможете записываться к семейному врачу, получать консультации, профилактические осмотры и направления к специалистам бесплатно.",
+    why_2_t: "Анализы крови Medicina Practica",
+    why_2_d: "Биохимические, общие, микробиологические, аллергенные, генетические, ДНК-инфекций и гормональные исследования, а также экспресс-тесты.",
+    why_3_t: "Широкая команда специалистов клиники",
+    why_3_d: "Семейные и медицинские врачи, педиатр, акушер-гинеколог, хирург-узист, невролог, офтальмолог, кинезитерапевт, эрготерапевт и соц. работник.",
+    why_4_t: "Прививки детям и взрослым",
+    why_4_d: "Широкий выбор вакцин от клещевого энцефалита, менингококка B, ВПЧ, пневмококка, гриппа, ротавируса и др., выдача прививочного паспорта.",
     srv_page_title: "Услуги для взрослых, услуги для детей и специалисты клиники",
     srv_page_sub: "Чётко разделённые услуги для взрослых и детей, список вакцин, анализы крови Medicina Practica и 5 программ профилактики PSDF.",
     pat_page_title: "Важная информация для пациентов клиники",
@@ -326,6 +341,7 @@ const I18N = {
     r_tests: "Лаборатория",
     r_tests_val: "Анализы крови Medicina Practica и экспресс-тесты",
     r_online: "Неотложная помощь в выходные",
+    open_map: "Открыть большую карту →",
     doc_kicker: "Команда",
     doc_title: "Специалисты клиники",
     doc_sub: "По вопросам приёма и анализов звоните в регистратуру по тел. +370 667 25724.",
@@ -345,8 +361,31 @@ const I18N = {
     btn_staff_login: "Dla personelu",
     btn_call_reg: "📞 Tel. +370 667 25724",
     btn_contacts_link: "Godziny pracy i adres",
+    hero_eyebrow: "UAB Jašiūnų Šeimos Klinika • ul. Saulėtoji 29-2",
+    hero_title: "Troskliwa medycyna rodzinna i opieka specjalistów dla dorosłych i dzieci",
+    hero_desc: "UAB „Jašiūnų Šeimos Klinika” świadczy bezpłatne usługi podstawowej opieki zdrowotnej finansowane przez PSDF dla zapisanych pacjentów, konsultacje specjalistów, badania laboratoryjne (Medicina Practica) oraz szczepienia.",
+    stat_hours: "Klinika: Pon–Pt 07:00–18:00, Sob 08:00–14:00 (Gabinet zab. Sob 08:00–11:00)",
+    stat_psdf_title: "Bezpłatny zapis",
+    stat_psdf_desc: "Usługi finansowane przez PSDF dla zapisanych",
+    stat_kids_title: "Dla dorosłych i dzieci",
+    stat_kids_desc: "Lekarze rodzinni, pediatra, specjaliści i szczepienia",
+    photo_badge: "UAB Jašiūnų Šeimos Klinika • ul. Saulėtoji 29-2",
+    photo_cap_title: "Przytulna i nowoczesna klinika w Jaszunach",
+    photo_cap_sub: "ul. Saulėtoji 29-2 • Lekarz rodzinny, pediatra i specjaliści",
+    sat_badge: "W soboty: klinika 08:00–14:00",
     today_title: "Kto dziś przyjmuje w klinice",
     today_sub: "Lekarze, specjaliści i personel pielęgniarski przyjmujący dzisiaj.",
+    why_kicker: "Nasze atuty",
+    why_title: "Dlaczego pacjenci wybierają UAB Jašiūnų Šeimos Klinika",
+    why_sub: "Szeroki zespół specjalistów, badania krwi Medicina Practica, szczepienia dla dzieci i dorosłych oraz troska o każdego pacjenta.",
+    why_1_t: "Bezpłatny zapis i opieka PSDF",
+    why_1_d: "Po zapisaniu się do kliniki możesz bezpłatnie rejestrować się do lekarza rodzinnego, korzystać z konsultacji, badań profilaktycznych i skierowań.",
+    why_2_t: "Badania krwi Medicina Practica",
+    why_2_d: "Badania biochemiczne, ogólne, mikrobiologiczne, alergenowe, genetyczne, DNA infekcji i hormonalne oraz szybkie testy diagnostyczne.",
+    why_3_t: "Szeroki zespół specjalistów kliniki",
+    why_3_d: "Lekarze rodzinni i medycyny, pediatra, położnik-ginekolog, chirurg-ultrasonografista, neurolog, okulista, fizjoterapeuta, terapeuta zajęciowy i pracownik socjalny.",
+    why_4_t: "Szczepienia dla dzieci i dorosłych",
+    why_4_d: "Szeroki wybór szczepionek przeciw kleszczowemu zapaleniu mózgu, meningokokom B, HPV, pneumokokom, grypie, rotawirusom itp. oraz paszport szczepień.",
     srv_page_title: "Usługi dla dorosłych, usługi dla dzieci i specjaliści kliniki",
     srv_page_sub: "Wyraźnie podzielone usługi dla dorosłych i dzieci, lista szczepionek, badania Medicina Practica oraz 5 programów profilaktycznych PSDF.",
     pat_page_title: "Ważne informacje dla pacjentów kliniki",
@@ -358,6 +397,9 @@ const I18N = {
     em_desc: "Poza godzinami pracy kliniki oraz w dni świąteczne pacjenci z nagłym zachorowaniem mogą zgłaszać się na oddziały ratunkowe w Wilnie lub Solecznikach. W soboty, niedziele i święta przyjmuje VšĮ Šalčininkų ligoninė (Tel. +370 38051434).",
     em_112: "Pogotowie ratunkowe",
     em_1808: "VšĮ Šalčininkų ligoninė",
+    cnt_kicker: "Kontakt i dane",
+    cnt_title: "UAB Jašiūnų Šeimos Klinika — dane i godziny pracy",
+    btn_copy_req: "Kopiuj dane",
     r_name: "Nazwa firmy",
     r_code: "Kod firmy",
     r_addr: "Adres",
@@ -365,6 +407,10 @@ const I18N = {
     r_email: "E-mail",
     r_hours: "Godziny pracy kliniki",
     r_hours_val: "Klinika: Pon–Pt 07:00–18:00, Sob 08:00–14:00 (Gabinet zabiegowy: Sob 08:00–11:00), Nd nieczynne",
+    r_tests: "Laboratorium",
+    r_tests_val: "Badania krwi Medicina Practica i szybkie testy",
+    r_online: "Pomoc doraźna w weekendy",
+    open_map: "Otwórz dużą mapę →",
     doc_kicker: "Zespół",
     doc_title: "Specjaliści kliniki",
     doc_sub: "W sprawie wizyt i badań prosimy dzwonić pod nr +370 667 25724.",
@@ -384,8 +430,31 @@ const I18N = {
     btn_staff_login: "Staff Portal",
     btn_call_reg: "📞 Tel. +370 667 25724",
     btn_contacts_link: "Hours & Address",
+    hero_eyebrow: "UAB Jašiūnų Šeimos Klinika • Saulėtoji g. 29-2",
+    hero_title: "Caring family medicine and specialist healthcare for adults and children",
+    hero_desc: "UAB “Jašiūnų Šeimos Klinika” provides free PSDF-funded primary healthcare services for enrolled patients, specialist consultations, laboratory blood tests (Medicina Practica), and vaccinations.",
+    stat_hours: "Clinic: Mon–Fri 07:00–18:00, Sat 08:00–14:00 (Procedure room Sat 08:00–11:00)",
+    stat_psdf_title: "Free Enrollment",
+    stat_psdf_desc: "PSDF-funded primary healthcare for enrolled patients",
+    stat_kids_title: "For Adults & Children",
+    stat_kids_desc: "Family physicians, pediatrician, specialists & vaccines",
+    photo_badge: "UAB Jašiūnų Šeimos Klinika • Saulėtoji g. 29-2",
+    photo_cap_title: "Welcoming and modern clinic in Jašiūnai",
+    photo_cap_sub: "Saulėtoji g. 29-2 • Family doctor, pediatrician & specialists",
+    sat_badge: "Saturdays: clinic 08:00–14:00",
     today_title: "Who Is Working at the Clinic Today",
     today_sub: "Doctors, specialists, and nursing staff serving patients today.",
+    why_kicker: "Our Advantages",
+    why_title: "Why Patients Choose UAB Jašiūnų Šeimos Klinika",
+    why_sub: "A wide team of specialists, Medicina Practica blood tests, child and adult vaccinations, and personal care for every patient.",
+    why_1_t: "Free Enrollment & PSDF Care",
+    why_1_d: "Once enrolled at the clinic, you can book family doctor visits, consultations, preventive check-ups, and specialist referrals free of charge.",
+    why_2_t: "Medicina Practica Blood Tests",
+    why_2_d: "Biochemical, general, microbiological, allergen, genetic, infectious DNA, and hormone laboratory tests plus rapid diagnostic tests.",
+    why_3_t: "Wide Team of Clinic Specialists",
+    why_3_d: "Family and medical doctors, pediatrician, OB/GYN, surgeon & ultrasound specialist, neurologist, ophthalmologist, physiotherapist, occupational therapist & social worker.",
+    why_4_t: "Child & Adult Vaccinations",
+    why_4_d: "Wide selection of vaccines against tick-borne encephalitis, meningococcal B, HPV, pneumococcal disease, flu, rotavirus, and vaccination passport issuance.",
     srv_page_title: "Adult Services, Pediatric Services & Clinic Specialists",
     srv_page_sub: "Clearly separated services for adults and children, full vaccination list, Medicina Practica blood tests, and 5 PSDF prevention programs.",
     pat_page_title: "Important Information for Clinic Patients",
@@ -397,6 +466,9 @@ const I18N = {
     em_desc: "Outside clinic hours and on public holidays, acutely ill patients enrolled at Jašiūnų Šeimos Klinika may visit emergency departments in Vilnius or Šalčininkai. On Saturdays, Sundays, and holidays acute patients are received by VšĮ Šalčininkų ligoninė (Tel. +370 38051434).",
     em_112: "Emergency Medical Services",
     em_1808: "VšĮ Šalčininkų ligoninė",
+    cnt_kicker: "Contacts & Details",
+    cnt_title: "UAB Jašiūnų Šeimos Klinika — Details & Hours",
+    btn_copy_req: "Copy details",
     r_name: "Company name",
     r_code: "Company code",
     r_addr: "Address",
@@ -404,6 +476,10 @@ const I18N = {
     r_email: "Email",
     r_hours: "Clinic hours",
     r_hours_val: "Clinic: Mon–Fri 07:00–18:00, Sat 08:00–14:00 (Procedure room: Sat 08:00–11:00), Sun closed",
+    r_tests: "Laboratory",
+    r_tests_val: "Medicina Practica blood tests & rapid tests",
+    r_online: "Weekend urgent care",
+    open_map: "Open full map →",
     doc_kicker: "Team",
     doc_title: "Clinic Specialists",
     doc_sub: "For appointments and lab test pricing, call reception at +370 667 25724.",
@@ -846,100 +922,6 @@ function ensureFaviconAndTitle() {
   link.href = "data:image/svg+xml," + encodeURIComponent(svgIcon);
 }
 
-function injectCarouselStyles() {
-  if (document.getElementById("jasiunuCarouselDynamicStyles")) return;
-  const style = document.createElement("style");
-  style.id = "jasiunuCarouselDynamicStyles";
-  style.textContent = `
-    .today-carousel-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .today-swipe-hint {
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.88);
-    }
-    .today-arrow-group {
-      display: flex;
-      gap: 8px;
-    }
-    .today-arrow-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .today-arrow-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-    #todayStaffGrid {
-      display: flex !important;
-      flex-wrap: nowrap !important;
-      overflow-x: auto !important;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 18px !important;
-      padding: 6px 4px 18px 4px !important;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.45) rgba(255, 255, 255, 0.1);
-    }
-    #todayStaffGrid::-webkit-scrollbar {
-      height: 8px;
-    }
-    #todayStaffGrid::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-    }
-    #todayStaffGrid::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.45);
-      border-radius: 999px;
-    }
-    #todayStaffGrid .today-staff-card {
-      flex: 0 0 320px !important;
-      max-width: 320px !important;
-      min-height: 290px;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .today-staff-card .today-card-top h3 {
-      font-size: 1.08rem;
-      line-height: 1.3;
-      color: #0f2d27;
-    }
-    .today-staff-card .today-shift-note {
-      color: #064e3b !important;
-      font-size: 0.94rem !important;
-      font-weight: 600 !important;
-      line-height: 1.55 !important;
-      margin-top: 12px !important;
-      opacity: 1 !important;
-    }
-    @media (max-width: 600px) {
-      #todayStaffGrid .today-staff-card {
-        flex: 0 0 84vw !important;
-        max-width: 84vw !important;
-      }
-    }
-  `;
-  document.head.appendChild(style);
-}
-
 function injectTopEmergencyButtonAndModal() {
   const staffBtn = document.getElementById("staffLoginOpenBtn");
   if (staffBtn && !document.getElementById("topSkubiPagalbaBtn")) {
@@ -1326,7 +1308,7 @@ function renderTodayStaff() {
             <div class="today-shift-time">
               🕒 ${shiftLabels[currentLang] || shiftLabels.lt} ${escapeHtml(person.todayShift || person.hours)}
             </div>
-            <p class="today-shift-note" style="color:#064e3b; font-weight:600; font-size:0.94rem; line-height:1.55; margin-top:12px;">${escapeHtml(person.todayNote || person.role)}</p>
+            <p class="today-shift-note">${escapeHtml(person.todayNote || person.role)}</p>
           </div>
           <div class="today-card-footer">
             <span style="font-size:0.83rem; font-weight:600; color:#1f3d37;">📍 Saulėtoji g. 29-2</span>
@@ -1803,7 +1785,7 @@ function openPortalOverlay(user, focusSectionId = null) {
     portal = document.createElement("div");
     portal.id = "dynamicStaffPortal";
     portal.style.cssText =
-      "position:fixed;inset:0;background:rgba(15,45,39,0.55);backdrop-filter:blur(4px);z-index:160;overflow-y:auto;padding:24px;";
+      "position:fixed;inset:0;background:rgba(15,45,39,0.72);z-index:160;overflow-y:auto;padding:12px;";
     document.body.appendChild(portal);
   }
 
@@ -1812,16 +1794,16 @@ function openPortalOverlay(user, focusSectionId = null) {
     const newCount = getNewInquiriesCount();
 
     portal.innerHTML = `
-      <div class="container portal-section" style="background:#f3f7f5; border-radius:24px; padding:26px; box-shadow:0 24px 60px rgba(0,0,0,0.28); max-width:1240px;">
+      <div class="container portal-section" style="background:#f3f7f5; border-radius:20px; padding:20px; box-shadow:0 16px 40px rgba(0,0,0,0.28); max-width:1240px;">
         <div class="portal-header">
           <div>
             <span class="role-badge">🔒 Saugus prisijungimas (Supabase)</span>
             <h2>${escapeHtml(user.email)}</h2>
             <p class="muted">Darbuotojų valdymo portalas • Visi pakeitimai išsaugomi debesijoje visiems lankytojams</p>
           </div>
-          <div class="portal-header-actions" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="portal-header-actions">
             <button type="button" id="jumpToInquiriesBtn" class="btn btn-primary">📩 Klausimai klinikai (${newCount} nauji)</button>
-            <button type="button" id="portalCloseBtn" class="btn btn-secondary">← Žiūrėti svetainę (likti prisijungus)</button>
+            <button type="button" id="portalCloseBtn" class="btn btn-secondary">← Žiūrėti svetainę</button>
             <button type="button" id="portalLogoutBtn" class="btn btn-danger">Atsijungti</button>
           </div>
         </div>
@@ -2337,18 +2319,27 @@ function initChatWidget() {
   });
 
   const phoneInput = document.getElementById("inqPhone");
+  const inquiryForm = document.getElementById("humanInquiryForm");
+  const st = document.getElementById("inqStatus");
+  const submitBtn = inquiryForm?.querySelector("button[type='submit']");
+
   if (phoneInput) {
     phoneInput.setAttribute("placeholder", "+370 6XX XXXXX arba 8 6XX XXXXX");
     phoneInput.setAttribute("required", "required");
+    phoneInput.addEventListener("input", () => {
+      if (submitBtn) submitBtn.disabled = false;
+      if (st && st.textContent.startsWith("❌")) st.textContent = "";
+    });
   }
 
-  document.getElementById("humanInquiryForm")?.addEventListener("submit", async (e) => {
+  inquiryForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nameVal = document.getElementById("inqName").value.trim();
     const phoneVal = document.getElementById("inqPhone").value.trim();
     const questionVal = document.getElementById("inqText").value.trim();
-    const st = document.getElementById("inqStatus");
-    const submitBtn = e.target.querySelector("button[type='submit']");
+    const btn = e.target.querySelector("button[type='submit']");
+
+    if (btn) btn.disabled = false;
 
     if (!nameVal || !questionVal) {
       if (st) {
@@ -2364,26 +2355,34 @@ function initChatWidget() {
           "❌ Įveskite teisingą telefono numerį (pvz., +370 612 34567 arba 8 612 34567).";
         st.style.color = "#be123c";
       }
-      document.getElementById("inqPhone")?.focus();
+      phoneInput?.focus();
       return;
     }
 
-    if (submitBtn) submitBtn.disabled = true;
-
-    let savedOk = false;
-    if (sb) {
-      const { error } = await sb.from("inquiries").insert([
-        {
-          name: nameVal,
-          phone: phoneVal,
-          question: questionVal,
-          status: "Naujas"
-        }
-      ]);
-      savedOk = !error;
+    if (btn) btn.disabled = true;
+    if (st) {
+      st.textContent = "Siunčiama...";
+      st.style.color = "inherit";
     }
 
-    if (submitBtn) submitBtn.disabled = false;
+    let savedOk = false;
+    try {
+      if (sb) {
+        const { error } = await sb.from("inquiries").insert([
+          {
+            name: nameVal,
+            phone: phoneVal,
+            question: questionVal,
+            status: "Naujas"
+          }
+        ]);
+        savedOk = !error;
+      }
+    } catch {
+      savedOk = false;
+    } finally {
+      if (btn) btn.disabled = false;
+    }
 
     if (savedOk) {
       if (currentStaffUser) {
@@ -2403,7 +2402,6 @@ function initChatWidget() {
 
 async function bootstrapApp() {
   ensureFaviconAndTitle();
-  injectCarouselStyles();
   initGlobalDelegation();
   initPatientTools();
   applyLanguage(currentLang);
