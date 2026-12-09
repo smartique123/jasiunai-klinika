@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacientams | UAB Jašiūnų Šeimos Klinika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="side-decor side-left"></div>
+  <div class="side-decor side-right"></div>
+
+  <div class="notice-bar" id="urgentNoticeBar">
+    <div class="container notice-inner">
+      <span class="notice-tag" id="noticeBadge">Pranešimas</span>
+      <span id="noticeText"></span>
+      <span class="notice-meta" id="noticeMeta"></span>
+    </div>
+  </div>
+
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">
+        <span class="top-addr">📍 <span data-i18n="top_addr">Saulėtoji g. 29-2, Jašiūnai, Lietuva</span></span>
+        <span id="liveClinicStatus" class="live-status-pill">● Klinika dabar DIRBA</span>
+      </div>
+      <div class="top-strip-right">
+        <a href="tel:+37066725724" class="top-phone">📞 +370 667 25724</a>
+        <div class="lang-switcher">
+          <button type="button" class="lang-btn active" data-lang="lt">LT</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="pl">PL</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-wrap">
+          <img src="main_foto.jpg" alt="Jašiūnų šeimos klinika" class="brand-logo-img" style="width:44px; height:44px; object-fit:cover; border-radius:10px; display:block;">
+        </div>
+        <div>
+          <span class="brand-name">Jašiūnų šeimos klinika</span>
+          <span class="brand-sub" data-i18n="brand_sub">Pirminė sveikatos priežiūra</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-i18n="nav_home">Pradžia</a>
+        <a href="paslaugos.html" data-i18n="nav_services_doctors">Paslaugos ir gydytojai</a>
+        <a href="pacientams.html" class="active-nav" data-i18n="nav_patients">Pacientams</a>
+        <a href="kontaktai.html" data-i18n="nav_contacts">Kontaktai</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="skubi-top-btn" id="topSkubiPagalbaBtn">🚨 Skubi pagalba</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="staffLoginOpenBtn" data-i18n="btn_staff_login">Darbuotojams</button>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Meniu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-subhero">
+      <div class="container">
+        <span class="section-kicker" data-i18n="nav_patients">Pacientams</span>
+        <h1 data-i18n="pat_page_title">Svarbi informacija klinikos pacientams</h1>
+        <p data-i18n="pat_page_sub">Nemokamo prisirašymo tvarka, pasirengimas tyrimams, skubi pagalba ne darbo metu ir dažniausiai užduodami klausimai.</p>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="navig_kicker">Greita pagalba pacientui</span>
+          <h2 data-i18n="navig_title">Pasirinkite, kuo galime padėti šiandien</h2>
+          <p data-i18n="navig_sub">Spustelėkite situaciją ir per kelias sekundes sužinokite, kokių žingsnių imtis.</p>
+        </div>
+
+        <div class="navig-tabs" id="navigatorTabs">
+          <button type="button" class="navig-tab-btn active" data-case="enroll">
+            <span class="navig-tab-icon">📝</span>
+            <strong data-i18n="case_enroll_btn">Noriu prisirašyti prie klinikos</strong>
+          </button>
+          <button type="button" class="navig-tab-btn" data-case="rx">
+            <span class="navig-tab-icon">💊</span>
+            <strong data-i18n="case_rx_btn">Reikia pratęsti e.receptą</strong>
+          </button>
+          <button type="button" class="navig-tab-btn" data-case="sick">
+            <span class="navig-tab-icon">🤒</span>
+            <strong data-i18n="case_sick_btn">Susirgau / skubi pagalba</strong>
+          </button>
+          <button type="button" class="navig-tab-btn" data-case="cert">
+            <span class="navig-tab-icon">📄</span>
+            <strong data-i18n="case_cert_btn">Pažyma darbui, mokslui ar vairuotojams</strong>
+          </button>
+          <button type="button" class="navig-tab-btn" data-case="tests">
+            <span class="navig-tab-icon">🧪</span>
+            <strong data-i18n="case_tests_btn">Medicina Practica kraujo tyrimai ir testai</strong>
+          </button>
+        </div>
+
+        <div class="navig-result-card" id="navigResultCard"></div>
+      </div>
+    </section>
+
+    <section class="section section-tinted reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="enr_kicker">Prisirašymas</span>
+          <h2 data-i18n="enr_title">Kaip prisirašyti prie UAB Jašiūnų Šeimos Klinikos</h2>
+          <p data-i18n="enr_sub">Prisirašymas prie klinikos yra nemokamas. Tai galite padaryti atvykę į registratūrą adresu Saulėtoji g. 29-2 arba internetu per e.sveikata sistemą.</p>
+        </div>
+
+        <div class="enroll-grid">
+          <div class="enroll-card">
+            <span class="step-num">1</span>
+            <h3 data-i18n="e1_t">Pateikite prašymą</h3>
+            <p data-i18n="e1_d">Užpildykite prašymą prisirašyti klinikos registratūroje (turėkite asmens tapatybės kortelę arba pasą) arba prisijunkite prie portalo esveikata.lt.</p>
+          </div>
+          <div class="enroll-card">
+            <span class="step-num">2</span>
+            <h3 data-i18n="e2_t">Pasirinkite šeimos gydytoją</h3>
+            <p data-i18n="e2_d">Prašyme nurodykite klinikos šeimos gydytoją. Vaikų prisirašymo prašymus pildo vienas iš tėvų arba globėjų.</p>
+          </div>
+          <div class="enroll-card">
+            <span class="step-num">3</span>
+            <h3 data-i18n="e3_t">Naudokitės nemokamomis PSDF paslaugomis</h3>
+            <p data-i18n="e3_d">Prisirašius prie klinikos galėsite registruotis pas šeimos gydytoją, gauti konsultacijas, atlikti profilaktinius patikrinimus ir gauti siuntimus pas specialistus.</p>
+            <a href="https://www.esveikata.lt" target="_blank" rel="noopener" class="text-link" data-i18n="e3_link">Atidaryti esveikata.lt →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="tips_kicker">Rekomendacijos</span>
+          <h2 data-i18n="tips_title">Kaip pasiruošti vizitui ir tyrimams</h2>
+          <p data-i18n="tips_sub">Dėl tyrimų ir konsultacijų laiko teiraukitės registratūros tel. nr. +370 667 25724.</p>
+        </div>
+
+        <div class="tips-layout">
+          <div class="tips-highlight-card">
+            <span class="tips-chip" data-i18n="tips_chip">Atmintinė prieš vizitą</span>
+            <h3 data-i18n="tips_card_title">Pasitikrinkite prieš išeidami į kliniką</h3>
+            <p data-i18n="tips_card_desc">Pažymėkite punktus, kuriuos jau pasiruošėte vizitui pas gydytoją:</p>
+
+            <div class="prep-checklist">
+              <div class="prep-checklist-head">
+                <strong data-i18n="prep_head">Pasirengimo vizitui sąrašas</strong>
+                <span id="prepCounter">0 / 4</span>
+              </div>
+              <label class="prep-check-item">
+                <input type="checkbox" class="prep-box">
+                <span data-i18n="prep_1">Asmens tapatybės dokumentas (pasas arba kortelė)</span>
+              </label>
+              <label class="prep-check-item">
+                <input type="checkbox" class="prep-box">
+                <span data-i18n="prep_2">Vartojamų vaistų ir maisto papildų sąrašas</span>
+              </label>
+              <label class="prep-check-item">
+                <input type="checkbox" class="prep-box">
+                <span data-i18n="prep_3">Prieš kraujo tyrimus — nevalgyti 8–12 val., gerti tik vandenį</span>
+              </label>
+              <label class="prep-check-item">
+                <input type="checkbox" class="prep-box">
+                <span data-i18n="prep_4">Klausimų gydytojui sąrašas ir kraujospūdžio dienynas</span>
+              </label>
+              <div class="prep-result" id="prepResult"></div>
+            </div>
+          </div>
+
+          <div class="tips-cards-stack">
+            <article class="tip-card">
+              <span class="tip-num">01</span>
+              <div>
+                <h4 data-i18n="tip1_t">Medicina Practica kraujo tyrimai ir greitieji testai</h4>
+                <p data-i18n="tip1_d">Prieš kraujo tyrimus rekomenduojama nevalgyti 8–12 val. Dėl konkretaus tyrimo ar jo kainos kreipkitės tel. +370 667 25724.</p>
+              </div>
+            </article>
+            <article class="tip-card">
+              <span class="tip-num">02</span>
+              <div>
+                <h4 data-i18n="tip2_t">Vaistų pratęsimas nelaukiant paskutinės tabletės</h4>
+                <p data-i18n="tip2_d">Dėl nuolatinių vaistų e.recepto pratęsimo kreipkitės likus 3–5 darbo dienoms iki vaistų pabaigos tel. +370 667 25724.</p>
+              </div>
+            </article>
+            <article class="tip-card">
+              <span class="tip-num">03</span>
+              <div>
+                <h4 data-i18n="tip3_t">Gydytojai specialistai ir vidaus pilvo organų echoskopija</h4>
+                <p data-i18n="tip3_d">Dėl vizitų pas specialistus (akušerį ginekologą, chirurgą echoskopuotoją, neurologą, oftalmologą, kineziterapeutą, ergoterapeutą) kreipkitės tel. +370 667 25724.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="esv_kicker">Skaitmeninė sveikata</span>
+          <h2 data-i18n="esv_title">Kaip patikrinti tyrimus, e.receptus ir nedarbingumą</h2>
+          <p data-i18n="esv_sub">Visi jūsų medicininiai dokumentai kaupiami elektroninėje sistemoje — nereikia skambinti dėl kiekvieno atsakymo.</p>
+        </div>
+        <div class="four-cards-grid">
+          <article class="feature-card">
+            <span class="feature-badge-num">🔐 01</span>
+            <h3 data-i18n="esv_1_t">Prisijungimas prie portalo</h3>
+            <p data-i18n="esv_1_d">Prisijunkite prie www.esveikata.lt per Smart-ID, mobilųjį parašą arba el. bankininkystę.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge-num">📊 02</span>
+            <h3 data-i18n="esv_2_t">Laboratorinių tyrimų atsakymai</h3>
+            <p data-i18n="esv_2_d">Skiltyje „Medicininiai dokumentai“ matysite kraujo ir kitų tyrimų rezultatus iškart po jų patvirtinimo.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge-num">🏥 03</span>
+            <h3 data-i18n="esv_3_t">Vaistų įsigijimas vaistinėje</h3>
+            <p data-i18n="esv_3_d">Vaistinėje pakanka pateikti asmens dokumentą — vaistininkas mato visus galiojančius e.receptus.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge-num">📑 04</span>
+            <h3 data-i18n="esv_4_t">Nedarbingumo pažymėjimas</h3>
+            <p data-i18n="esv_4_d">Gydytojui išdavus el. nedarbingumo pažymėjimą, duomenys automatiškai perduodami „Sodrai“ ir darbdaviui.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" data-i18n="faq_kicker">Atsakymai</span>
+          <h2 data-i18n="faq_title">Dažniausiai užduodami klausimai</h2>
+        </div>
+
+        <div class="faq-search-wrap">
+          <input type="search" id="faqSearchInput" class="faq-search-input" placeholder="Ieškoti klausimo (pvz., receptas, pažyma, tyrimai, skiepai)...">
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="q1">Ar prisirašymas ir pirminės sveikatos priežiūros paslaugos yra nemokamos?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="a1">
+              Taip. Prisirašymas yra nemokamas. Visiems privalomuoju sveikatos draudimu (PSD) apdraustiems ir prie mūsų klinikos prisirašiusiems pacientams pirminės sveikatos priežiūros paslaugos apmokamos iš PSDF biudžeto.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="q2">Kokie laboratoriniai tyrimai atliekami klinikoje?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="a2">
+              Klinikoje atliekami Medicina Practica biocheminiai, bendrieji, mikrobiologiniai, alergenų, genetiniai, infekcijų sukėlėjų DNR ir hormonų tyrimai bei greitieji testai (D-dimerai, Troponinas, SARS-CoV-2, Grip A+B, RSV Ag, Streptokokas A, Enterovirusas).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="q3">Kokie gydytojai specialistai konsultuoja klinikoje?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="a3">
+              Klinikoje dirba šeimos gydytojas, medicinos gydytojas, vaikų ligų gydytojas, akušeris ginekologas, chirurgas ir echoskopuotojas (vidaus pilvo organų), neurologas, oftalmologas, kineziterapeutas, ergoterapeutas ir socialinis darbuotojas.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span data-i18n="q4">Ar klinikoje išduodamos sveikatos pažymos ir skiepų pasas?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-answer" data-i18n="a4">
+              Taip, išduodama medicininė darbo pažyma, vairuotojo sveikatos medicininė pažyma, mokslo ir sporto medicininė pažyma bei skiepų pasas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>UAB „Jašiūnų Šeimos Klinika“</strong>
+        <span class="footer-sep">•</span>
+        <span>© 2026 Saulėtoji g. 29-2, Jašiūnai • Tel. +370 667 25724</span>
+      </div>
+      <div>
+        <button type="button" class="footer-link-btn" id="privacyOpenBtn" data-i18n="footer_privacy">Privatumo ir slapukų politika</button>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Į viršų">↑</button>
+
+  <div class="modal-backdrop" id="urgentPopupModal" role="dialog" aria-modal="true">
+    <div class="modal-card urgent-popup-card" id="urgentPopupCard">
+      <button type="button" class="close-modal" id="urgentPopupCloseX">×</button>
+      <span class="urgent-popup-badge" id="urgentPopupBadge">Svarbus klinikos pranešimas</span>
+      <h3 id="urgentPopupTitle"></h3>
+      <p class="urgent-popup-body" id="urgentPopupBody"></p>
+      <div class="urgent-popup-meta" id="urgentPopupMeta"></div>
+      <button type="button" class="btn btn-primary btn-full" id="urgentPopupConfirmBtn" data-i18n="btn_understood">Supratau</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-sm">
+      <button type="button" class="close-modal" data-close-modal="loginModal">×</button>
+      <span class="section-kicker" data-i18n="staff_kicker">Vidinė sistema</span>
+      <h3 style="margin-bottom:14px;" data-i18n="staff_login_title">Darbuotojų prisijungimas</h3>
+      <form id="loginForm" class="stack-form" autocomplete="off">
+        <div class="form-group">
+          <label for="loginEmail" data-i18n="lbl_email">Darbuotojo el. paštas</label>
+          <input type="email" id="loginEmail" placeholder="registratura@jasiunuklinika.lt" value="" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPass" data-i18n="lbl_pass">Slaptažodis</label>
+          <input type="password" id="loginPass" value="" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_login_go">Prisijungti prie portalo</button>
+        <p id="loginError" class="status-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="privacyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="close-modal" data-close-modal="privacyModal">×</button>
+      <h3 data-i18n="footer_privacy">Privatumo ir slapukų politika</h3>
+      <p class="privacy-text" data-i18n="privacy_body">
+        UAB „Jašiūnų Šeimos Klinika“ gerbia jūsų privatumą. Svetainėje nenaudojami reklaminiai trečiųjų šalių slapukai — naudojama tik techninė naršyklės atmintis kalbos ir jūsų užklausų išsaugojimui pagal BDAR reikalavimus.
+      </p>
+    </div>
+  </div>
+
+  <div class="chat-widget">
+    <div class="chat-window hidden" id="chatWindow">
+      <div class="chat-header">
+        <div>
+          <strong data-i18n="chat_title">Klinikos pagalba</strong>
+          <small data-i18n="chat_sub">Atsakymai apie darbo laiką ir paslaugas</small>
+        </div>
+        <button type="button" class="chat-close" id="chatCloseBtn">×</button>
+      </div>
+      <div id="chatAiView">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-quick-chips">
+          <button type="button" class="quick-chip" data-q="Koks darbo laikas?" data-i18n="chip_hours">Darbo laikas</button>
+          <button type="button" class="quick-chip" data-q="Kaip prisirašyti?" data-i18n="chip_enroll">Prisirašymas</button>
+          <button type="button" class="quick-chip" data-q="Kraujo tyrimai" data-i18n="chip_tests">Tyrimai</button>
+        </div>
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Įrašykite klausimą...">
+          <button type="submit" class="btn btn-primary btn-sm">→</button>
+        </form>
+        <div class="chat-escalate-bar">
+          <button type="button" class="escalate-btn" id="openHumanFormBtn" data-i18n="chat_escalate">
+            Neradote atsakymo? Parašykite registratūrai →
+          </button>
+        </div>
+      </div>
+      <div id="chatHumanView" class="chat-form-inner hidden">
+        <button type="button" class="back-ai-btn" id="backToAiBtn" data-i18n="chat_back">← Grįžti į pokalbį</button>
+        <p class="chat-form-desc" data-i18n="chat_human_desc">Palikite savo kontaktus — sekretorė su jumis susisieks darbo metu.</p>
+        <form id="humanInquiryForm" class="stack-form">
+          <div class="form-group">
+            <input type="text" id="inqName" required placeholder="Vardas, pavardė *">
+          </div>
+          <div class="form-group">
+            <input type="tel" id="inqPhone" required placeholder="Telefono numeris *">
+          </div>
+          <div class="form-group">
+            <textarea id="inqText" rows="3" required placeholder="Jūsų klausimas *"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="btn_send_q">Siųsti registratūrai</button>
+          <p id="inqStatus" class="status-msg"></p>
+        </form>
+      </div>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chatToggleBtn">
+      <span class="chat-launcher-dot"></span>
+      <span data-i18n="chat_btn">Klauskite klinikos</span>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
