@@ -7,6 +7,7 @@ const sb = window.supabase
 
 const STORAGE_KEY = "jasiunu_klinika_cloud_cache_v1";
 const LANG_KEY = "jasiunu_klinika_lang";
+const WINTER_THEME_ENABLED = true; // Поставьте false после праздников, чтобы выключить зимний дизайн
 
 const DEFAULT_DATA = {
   doctors: [
@@ -1501,6 +1502,17 @@ function applyLanguage(lang) {
     }
   });
 
+  const santaBubble = document.getElementById("winterSantaBubble");
+  if (santaBubble) {
+    const santaTexts = {
+      lt: "Kalėdų Senelis • Klauskite!",
+      ru: "Дед Мороз • Спросите!",
+      pl: "Św. Mikołaj • Zapytaj!",
+      en: "Santa Claus • Ask us!"
+    };
+    santaBubble.textContent = santaTexts[lang] || santaTexts.lt;
+  }
+
   injectTopEmergencyButtonAndModal();
   renderAudienceServices();
   syncStaffSessionBar();
@@ -2404,6 +2416,459 @@ function initChatWidget() {
   });
 }
 
+function initWinterTheme() {
+  if (!WINTER_THEME_ENABLED) return;
+
+  const style = document.createElement("style");
+  style.id = "winter-theme-styles";
+  style.textContent = `
+    body.winter-mode {
+      background: linear-gradient(180deg, #e5f3f0 0%, #f2f9f7 30%, #e7f2ef 70%, #dfece8 100%) !important;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Еловые ветки с шариками в верхних углах шапки */
+    header, .site-header, .navbar {
+      position: relative;
+    }
+    .winter-header-branch {
+      position: fixed;
+      top: 0;
+      width: 210px;
+      height: 115px;
+      pointer-events: none;
+      z-index: 120;
+    }
+    .winter-header-branch.left { left: 0; }
+    .winter-header-branch.right { right: 0; transform: scaleX(-1); }
+
+    /* Светящаяся гирлянда под шапкой */
+    .winter-garland-strip {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+      margin-top: -2px;
+    }
+    @keyframes bulbGlowA {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+      50% { opacity: 0.4; filter: none; }
+    }
+    @keyframes bulbGlowB {
+      0%, 100% { opacity: 0.4; filter: none; }
+      50% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+    }
+    .w-bulb-1 { animation: bulbGlowA 2s infinite ease-in-out; }
+    .w-bulb-2 { animation: bulbGlowB 2s infinite ease-in-out; }
+
+    /* Большие нарядные ёлки с подарками по бокам Hero-секции */
+    .hero, .hero-section, main > section:first-of-type {
+      position: relative;
+      overflow: visible !important;
+    }
+    .winter-big-tree {
+      position: absolute;
+      bottom: -8px;
+      width: 128px;
+      height: 175px;
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(0 8px 14px rgba(10, 54, 32, 0.14));
+      animation: treeSwayGentle 5.5s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+    .winter-big-tree.left { left: 4px; }
+    .winter-big-tree.right { right: 4px; }
+
+    /* Дополнительные ёлочки внизу страницы перед футером */
+    footer, .footer {
+      position: relative;
+      overflow: visible !important;
+    }
+    .winter-footer-trees {
+      position: absolute;
+      top: -54px;
+      right: 28px;
+      width: 130px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes treeSwayGentle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.1deg); }
+    }
+
+    /* Снежные шапки и еловые веточки на карточках */
+    .card, .post-card, .doctor-card, .why-card, .aud-card, .today-staff-card {
+      position: relative;
+    }
+    .card::before, .post-card::before, .doctor-card::before, .today-staff-card::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 16px;
+      width: 58px;
+      height: 14px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 14"><path d="M0,14 Q12,3 28,6 T60,14 Z" fill="%23ffffff"/><path d="M4,13 Q15,5 30,8 T56,14 Z" fill="%23dff0ec"/></svg>') no-repeat;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* ДЕД МОРОЗ: сидит над кнопкой, а при открытии чата — прямо на крышке окошка сверху! */
+    #winterSantaChatWrapper {
+      position: fixed;
+      right: 22px;
+      bottom: 72px;
+      z-index: 1005;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #winterSantaChatWrapper:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    /* Состояние, когда окно "Klauskite klinikos" открыто — Дед Мороз сидит сверху на окне */
+    #winterSantaChatWrapper.on-chat-window {
+      position: absolute;
+      top: -68px;
+      right: 36px;
+      bottom: auto;
+      z-index: 1010;
+    }
+
+    .santa-bubble {
+      background: #ffffff;
+      color: #064e3b;
+      border: 1.5px solid #9fd3c5;
+      box-shadow: 0 6px 18px rgba(13, 73, 62, 0.16);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: -6px;
+      white-space: nowrap;
+      position: relative;
+      animation: santaBubbleFloat 3s infinite ease-in-out;
+    }
+    #winterSantaChatWrapper.on-chat-window .santa-bubble {
+      position: absolute;
+      right: 78px;
+      top: 16px;
+      margin-bottom: 0;
+    }
+
+    @keyframes santaBubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes santaSitSwing {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-2.5deg); }
+      70% { transform: rotate(2.5deg); }
+    }
+    .santa-character-svg {
+      width: 86px;
+      height: 86px;
+      filter: drop-shadow(0 6px 12px rgba(6, 78, 59, 0.24));
+      animation: santaSitSwing 3.6s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    /* Убедимся, что окно чата разрешает Деду Морозу сидеть на крышке */
+    #chatWindow {
+      overflow: visible !important;
+    }
+
+    /* Снег */
+    #winterSnowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 995;
+    }
+
+    @media (max-width: 768px) {
+      .winter-header-branch { width: 115px; height: 65px; }
+      .winter-big-tree { width: 72px; height: 100px; opacity: 0.88; }
+      #winterSantaChatWrapper { right: 14px; bottom: 66px; }
+      #winterSantaChatWrapper.on-chat-window { top: -58px; right: 24px; }
+      .santa-character-svg { width: 70px; height: 70px; }
+    }
+  `;
+  document.head.appendChild(style);
+  document.body.classList.add("winter-mode");
+
+  // 1. Еловые лапы с шариками в верхних углах экрана
+  const branchSvg = `
+    <svg viewBox="0 0 210 115" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-5,-5 Q75,28 155,12 T205,4" stroke="#064e3b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M-5,10 Q55,58 125,52" stroke="#0f5132" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M0,25 Q32,82 72,96" stroke="#14532d" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Хвоя -->
+      <path d="M10,2 L32,26 M28,6 L52,32 M48,10 L74,34 M70,12 L96,34 M95,12 L122,30 M120,10 L146,24 M15,24 L42,56 M36,34 L66,64 M58,42 L90,68 M10,48 L36,84 M24,62 L52,96" stroke="#166534" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Снежок на ветках -->
+      <ellipse cx="42" cy="14" rx="18" ry="6" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="105" cy="15" rx="16" ry="5" fill="#ffffff" opacity="0.85"/>
+      <ellipse cx="32" cy="48" rx="14" ry="5" fill="#ffffff" opacity="0.85"/>
+      <!-- Новогодние шарики -->
+      <circle cx="58" cy="36" r="7" fill="#ef4444"/>
+      <circle cx="56" cy="34" r="2" fill="#fca5a5"/>
+      <circle cx="112" cy="32" r="6.5" fill="#facc15"/>
+      <circle cx="110" cy="30" r="2" fill="#fef9c3"/>
+      <circle cx="158" cy="20" r="6" fill="#3b82f6"/>
+      <circle cx="78" cy="66" r="6.5" fill="#ef4444"/>
+      <circle cx="48" cy="92" r="6" fill="#facc15"/>
+    </svg>`;
+
+  if (!document.getElementById("winterBranchLeft")) {
+    const bL = document.createElement("div");
+    bL.id = "winterBranchLeft";
+    bL.className = "winter-header-branch left";
+    bL.innerHTML = branchSvg;
+    document.body.appendChild(bL);
+
+    const bR = document.createElement("div");
+    bR.id = "winterBranchRight";
+    bR.className = "winter-header-branch right";
+    bR.innerHTML = branchSvg;
+    document.body.appendChild(bR);
+  }
+
+  // 2. Светящаяся гирлянда под шапкой сайта
+  const header = document.querySelector("header") || document.querySelector(".navbar");
+  if (header && !document.getElementById("winterGarlandStrip")) {
+    const strip = document.createElement("div");
+    strip.id = "winterGarlandStrip";
+    strip.className = "winter-garland-strip";
+    let bulbs = "";
+    const colors = ["#ef4444", "#facc15", "#10b981", "#3b82f6"];
+    for (let i = 0; i < 48; i++) {
+      const x = i * 42 + 14;
+      const c = colors[i % colors.length];
+      const cls = i % 2 === 0 ? "w-bulb-1" : "w-bulb-2";
+      bulbs += `<circle cx="${x}" cy="9" r="4" fill="${c}" color="${c}" class="${cls}"/>`;
+    }
+    strip.innerHTML = `<svg viewBox="0 0 1920 18" preserveAspectRatio="none" style="width:100%;height:18px;display:block;">
+      <path d="M0,2 Q21,11 42,2 T84,2 T126,2 T168,2 T210,2 T252,2 T294,2 T336,2 T378,2 T420,2 T462,2 T504,2 T546,2 T588,2 T630,2 T672,2 T714,2 T756,2 T798,2 T840,2 T882,2 T924,2 T966,2 T1008,2 T1050,2 T1092,2 T1134,2 T1176,2 T1218,2 T1260,2 T1302,2 T1344,2 T1386,2 T1428,2 T1470,2 T1512,2 T1554,2 T1596,2 T1638,2 T1680,2 T1722,2 T1764,2 T1806,2 T1848,2 T1890,2 T1920,2" fill="none" stroke="#064e3b" stroke-width="1.5"/>
+      ${bulbs}
+    </svg>`;
+    header.insertAdjacentElement("afterend", strip);
+  }
+
+  // 3. Праздничные ёлки с подарками по бокам главного блока
+  const firstSection = document.querySelector("main > section") || document.querySelector(".hero");
+  if (firstSection && !firstSection.querySelector(".winter-big-tree")) {
+    const richTreeSvg = `
+      <svg viewBox="0 0 120 165" xmlns="http://www.w3.org/2000/svg">
+        <!-- Снежный сугроб -->
+        <ellipse cx="60" cy="152" rx="48" ry="10" fill="#ffffff"/>
+        <ellipse cx="60" cy="152" rx="38" ry="7" fill="#dff0ec"/>
+        <!-- Ствол -->
+        <rect x="53" y="132" width="14" height="22" rx="3" fill="#6b3e1b"/>
+        <!-- Ярусы ёлки -->
+        <polygon points="60,14 24,58 96,58" fill="#0f5132"/>
+        <polygon points="60,38 16,88 104,88" fill="#136941"/>
+        <polygon points="60,64 10,116 110,116" fill="#0f462a"/>
+        <polygon points="60,90 4,138 116,138" fill="#0a3620"/>
+        <!-- Снег на лапах -->
+        <path d="M60,14 L44,40 Q60,47 76,40 Z" fill="#ffffff" opacity="0.88"/>
+        <path d="M60,38 L34,76 Q60,83 86,76 Z" fill="#ffffff" opacity="0.85"/>
+        <path d="M60,64 L26,104 Q60,111 94,104 Z" fill="#ffffff" opacity="0.82"/>
+        <!-- Золотая звезда -->
+        <polygon points="60,2 64,11 74,11 66,17 69,26 60,20 51,26 54,17 46,11 56,11" fill="#fbbf24"/>
+        <!-- Шары -->
+        <circle cx="44" cy="50" r="4.2" fill="#ef4444"/>
+        <circle cx="76" cy="52" r="4.2" fill="#38bdf8"/>
+        <circle cx="48" cy="78" r="4.5" fill="#facc15"/>
+        <circle cx="72" cy="80" r="4.5" fill="#ef4444"/>
+        <circle cx="34" cy="108" r="4.8" fill="#38bdf8"/>
+        <circle cx="62" cy="105" r="4.8" fill="#facc15"/>
+        <circle cx="86" cy="109" r="4.8" fill="#ef4444"/>
+        <circle cx="26" cy="130" r="5" fill="#facc15"/>
+        <circle cx="92" cy="129" r="5" fill="#38bdf8"/>
+        <!-- Гирлянда -->
+        <path d="M36,48 Q60,60 84,48 M26,82 Q60,96 94,82 M18,114 Q60,130 102,114" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-dasharray="3,3"/>
+        <!-- Подарки под ёлкой -->
+        <rect x="20" y="136" width="18" height="15" rx="2" fill="#ef4444"/>
+        <rect x="27" y="136" width="4" height="15" fill="#facc15"/>
+        <rect x="20" y="142" width="18" height="3.5" fill="#facc15"/>
+        <rect x="80" y="138" width="16" height="13" rx="2" fill="#2563eb"/>
+        <rect x="86" y="138" width="3.5" height="13" fill="#ffffff"/>
+      </svg>`;
+
+    const tL = document.createElement("div");
+    tL.className = "winter-big-tree left";
+    tL.innerHTML = richTreeSvg;
+    firstSection.appendChild(tL);
+
+    const tR = document.createElement("div");
+    tR.className = "winter-big-tree right";
+    tR.innerHTML = richTreeSvg;
+    firstSection.appendChild(tR);
+  }
+
+  // Мини-ёлочки на футере
+  const footer = document.querySelector("footer") || document.querySelector(".footer");
+  if (footer && !footer.querySelector(".winter-footer-trees")) {
+    const fTrees = document.createElement("div");
+    fTrees.className = "winter-footer-trees";
+    fTrees.innerHTML = `
+      <svg viewBox="0 0 130 60" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="30,6 10,34 50,34" fill="#0f5132"/>
+        <polygon points="30,20 6,54 54,54" fill="#0a3620"/>
+        <circle cx="24" cy="30" r="2.5" fill="#ef4444"/>
+        <circle cx="36" cy="44" r="2.5" fill="#facc15"/>
+        <polygon points="85,12 68,36 102,36" fill="#136941"/>
+        <polygon points="85,24 64,54 106,54" fill="#0f5132"/>
+        <circle cx="80" cy="32" r="2.5" fill="#38bdf8"/>
+        <circle cx="92" cy="45" r="2.5" fill="#ef4444"/>
+      </svg>`;
+    footer.appendChild(fTrees);
+  }
+
+  // 4. ДЕД МОРОЗ: сидит над кнопкой, а при открытии чата пересаживается сверху на окно!
+  const chatBtn = document.getElementById("chatToggleBtn");
+  const chatWin = document.getElementById("chatWindow");
+  if (chatBtn && !document.getElementById("winterSantaChatWrapper")) {
+    const santaTexts = {
+      lt: "Kalėdų Senelis • Klauskite!",
+      ru: "Дед Мороз • Спросите!",
+      pl: "Św. Mikołaj • Zapytaj!",
+      en: "Santa Claus • Ask us!"
+    };
+
+    const santa = document.createElement("div");
+    santa.id = "winterSantaChatWrapper";
+    santa.title = "Klauskite klinikos";
+    santa.innerHTML = `
+      <span class="santa-bubble" id="winterSantaBubble">${santaTexts[currentLang] || santaTexts.lt}</span>
+      <svg class="santa-character-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Мешок с подарками -->
+        <path d="M10,82 C8,65 26,64 28,82 Z" fill="#991b1b"/>
+        <path d="M15,69 L19,63 L23,69" fill="none" stroke="#facc15" stroke-width="2"/>
+        <!-- Шуба -->
+        <path d="M22,86 C22,62 78,62 78,86 Z" fill="#dc2626"/>
+        <rect x="46" y="64" width="8" height="22" fill="#ffffff"/>
+        <rect x="23" y="79" width="54" height="6" rx="2.5" fill="#1f2937"/>
+        <rect x="43" y="76" width="14" height="10" rx="2" fill="none" stroke="#facc15" stroke-width="2.2"/>
+        <!-- Свешенные ножки и чёрные сапожки (сидит на краю окна!) -->
+        <rect x="33" y="85" width="10" height="8" rx="3" fill="#dc2626"/>
+        <rect x="57" y="85" width="10" height="8" rx="3" fill="#dc2626"/>
+        <ellipse cx="36" cy="94" rx="8" ry="4.5" fill="#111827"/>
+        <ellipse cx="64" cy="94" rx="8" ry="4.5" fill="#111827"/>
+        <!-- Рукавицы -->
+        <circle cx="20" cy="74" r="5" fill="#dc2626"/>
+        <circle cx="80" cy="72" r="5" fill="#dc2626"/>
+        <!-- Лицо -->
+        <circle cx="50" cy="43" r="18" fill="#fed7aa"/>
+        <circle cx="50" cy="45" r="4" fill="#f87171"/>
+        <circle cx="43" cy="39" r="2.1" fill="#1e293b"/>
+        <circle cx="57" cy="39" r="2.1" fill="#1e293b"/>
+        <path d="M40,34 Q43,32 46,34 M54,34 Q57,32 60,34" stroke="#ffffff" stroke-width="2" fill="none"/>
+        <!-- Пушистая борода -->
+        <path d="M29,45 C27,71 73,71 71,45 C65,51 35,51 29,45 Z" fill="#ffffff"/>
+        <path d="M36,48 Q43,43 50,48 Q57,43 64,48 Q57,54 50,51 Q43,54 36,48 Z" fill="#f8fafc"/>
+        <!-- Шапка с помпоном -->
+        <path d="M30,32 C33,10 65,9 75,30 L83,37 L68,36 C64,29 36,29 30,32 Z" fill="#dc2626"/>
+        <rect x="28" y="29" width="44" height="8.5" rx="4" fill="#ffffff"/>
+        <circle cx="84" cy="38" r="5.5" fill="#ffffff"/>
+      </svg>
+    `;
+    santa.addEventListener("click", () => {
+      if (chatWin && chatWin.classList.contains("hidden")) {
+        chatBtn.click();
+      }
+    });
+    document.body.appendChild(santa);
+
+    // Следим за открытием/закрытием окна чата и пересаживаем Деда Мороза на крышку окна!
+    const syncSantaPosition = () => {
+      if (!chatWin) return;
+      const isChatOpen = !chatWin.classList.contains("hidden");
+      if (isChatOpen) {
+        santa.classList.add("on-chat-window");
+        if (santa.parentElement !== chatWin) {
+          chatWin.appendChild(santa);
+        }
+      } else {
+        santa.classList.remove("on-chat-window");
+        if (santa.parentElement !== document.body) {
+          document.body.appendChild(santa);
+        }
+      }
+    };
+
+    if (chatWin) {
+      const observer = new MutationObserver(syncSantaPosition);
+      observer.observe(chatWin, { attributes: true, attributeFilter: ["class", "style"] });
+      syncSantaPosition();
+    }
+  }
+
+  // 5. Падающий снег на фоне
+  if (!document.getElementById("winterSnowCanvas")) {
+    const canvas = document.createElement("canvas");
+    canvas.id = "winterSnowCanvas";
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const count = Math.min(75, Math.floor(w / 16));
+    const flakes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 3.2 + 1.3,
+      speedY: Math.random() * 1.0 + 0.35,
+      speedX: Math.random() * 0.6 - 0.3,
+      opacity: Math.random() * 0.6 + 0.35
+    }));
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.shadowColor = "rgba(15, 118, 110, 0.28)";
+        ctx.shadowBlur = 4;
+        ctx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.y * 0.015) * 0.28;
+
+        if (f.y > h + 5) {
+          f.y = -5;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 5) f.x = -5;
+        if (f.x < -5) f.x = w + 5;
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  }
+}
+
+
 async function bootstrapApp() {
   ensureFaviconAndTitle();
   initGlobalDelegation();
@@ -2411,6 +2876,7 @@ async function bootstrapApp() {
   applyLanguage(currentLang);
   initScrollEffects();
   initChatWidget();
+  initWinterTheme();
   await syncPublicDataFromSupabase();
   await restoreAuthSession();
   checkAndShowUrgentPopup(false);
