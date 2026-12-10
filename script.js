@@ -2599,12 +2599,19 @@ function initWinterTheme() {
       z-index: 995;
     }
 
+@media (max-width: 1380px) {
+      .winter-header-branch,
+      .winter-big-tree,
+      .winter-footer-trees {
+        display: none !important;
+      }
+    }
+
     @media (max-width: 768px) {
-      .winter-header-branch { width: 115px; height: 65px; }
-      .winter-big-tree { width: 72px; height: 100px; opacity: 0.88; }
-      #winterSantaChatWrapper { right: 14px; bottom: 66px; }
-      #winterSantaChatWrapper.on-chat-window { top: -58px; right: 24px; }
-      .santa-character-svg { width: 70px; height: 70px; }
+      #winterSantaChatWrapper { right: 12px; bottom: 64px; }
+      #winterSantaChatWrapper.on-chat-window { top: -52px; right: 18px; }
+      .santa-character-svg { width: 58px; height: 58px; }
+      .santa-bubble { font-size: 10px; padding: 3px 8px; }
     }
   `;
   document.head.appendChild(style);
